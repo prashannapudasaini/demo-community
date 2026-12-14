@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Three-layer design token architecture: Primitive -> Semantic -> Component */
+  :root {
+    /* Primitives */
+    --primitive-white: #FFFFFF;
+    --primitive-limestone: #F4F5F3;
+    --primitive-stone-raised: #EAECE8;
+    --primitive-obsidian: #0E1615;
+    --primitive-obsidian-raised: #162220;
+    --primitive-teal-700: #0F6E66;
+    --primitive-teal-800: #0A524C;
+    --primitive-teal-300: #7DD3C8;
+    --primitive-teal-50: #E6F2F0;
+    --primitive-bronze-600: #9A6B2F;
+    --primitive-bronze-300: #D4A96A;
+    --primitive-ink-900: #111817;
+    --primitive-ink-700: #3F4A48;
+    --primitive-ink-500: #626E6B;
+
+    /* Semantic Tokens */
+    --color-bg-canvas: var(--primitive-white);
+    --color-bg-subtle: var(--primitive-limestone);
+    --color-bg-raised: var(--primitive-stone-raised);
+    --color-dark-surface: var(--primitive-obsidian);
+    --color-dark-raised: var(--primitive-obsidian-raised);
+    --color-dark-border: rgba(218, 228, 224, 0.16);
+
+    --color-ink-primary: var(--primitive-ink-900);
+    --color-ink-secondary: var(--primitive-ink-700);
+    --color-ink-muted: var(--primitive-ink-500);
+
+    --color-accent: var(--primitive-teal-700);
+    --color-accent-hover: var(--primitive-teal-800);
+    --color-accent-soft: var(--primitive-teal-50);
+    --color-accent-light: var(--primitive-teal-300);
+
+    --color-bronze: var(--primitive-bronze-600);
+    --color-bronze-light: var(--primitive-bronze-300);
+
+    --color-border: #E2E5E3;
+    --color-border-strong: #C8CECB;
+
+    /* Component Tokens */
+    --btn-primary-bg: var(--color-dark-surface);
+    --btn-primary-bg-hover: var(--color-accent);
+    --btn-primary-fg: var(--primitive-white);
+    --nav-surface-scrolled: rgba(255, 255, 255, 0.92);
+  }
+
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-ink-secondary);
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-ink-secondary);
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3.8vw, 3.75rem);
+    padding-right: clamp(1rem, 3.8vw, 3.75rem);
+  }
+
+  .eyebrow-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-accent);
+  }
+
+  .mono-index {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(17, 24, 23, 0.10);
+    box-shadow: 0 8px 24px -12px rgba(17, 24, 23, 0.10);
+  }
+
+  .liquid-glass-dark {
+    background-color: rgba(14, 22, 21, 0.82);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 28px -12px rgba(14, 22, 21, 0.50);
+  }
+
+  .bg-glacier-dark {
+    background-color: var(--color-dark-surface);
+  }
+
+  .btn-glacier-dark {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-glacier-dark:hover,
+  .btn-glacier-dark:focus-visible {
+    background-color: var(--btn-primary-bg-hover);
+    color: var(--btn-primary-fg);
+  }
+
+  .hover-glacier-dark {
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-glacier-dark:hover,
+  .hover-glacier-dark:focus-visible {
+    background-color: var(--color-dark-surface);
+    color: var(--primitive-white);
+  }
+
+  .editorial-hairline {
+    border-color: var(--color-border);
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Flashlight dark surface cursor beam (driven via GSAP quickTo CSS variables) */
+.flashlight-surface {
+  --fx: 50%;
+  --fy: 50%;
+  --fradius: 290px;
+}
+
+.flashlight-mask {
+  mask-image: radial-gradient(
+    circle var(--fradius) at var(--fx) var(--fy),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 38%,
+    rgba(0, 0, 0, 0.22) 76%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--fradius) at var(--fx) var(--fy),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 38%,
+    rgba(0, 0, 0, 0.22) 76%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+.flashlight-halo {
+  background: radial-gradient(
+    circle 260px at var(--fx) var(--fy),
+    rgba(212, 169, 106, 0.18) 0%,
+    rgba(125, 211, 200, 0.11) 46%,
+    transparent 76%
+  );
+}
+
+/* Book flip 3D perspective stage */
+.book-perspective {
+  perspective: 2000px;
+}
+
+.book-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
