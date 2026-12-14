@@ -66,22 +66,22 @@ export function PhilosophySection({ philosophy }) {
     <section
       ref={sectionRef}
       aria-labelledby="philosophy-heading"
-      className="py-section bg-[#E6F2F0] border-t border-azure-border"
+      className="py-section bg-[#0F6E66] text-white border-t border-white/15"
     >
       <div className="editorial-container">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b editorial-hairline">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-white/20">
           <div className="space-y-2 max-w-3xl">
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl text-azure leading-none">03</span>
-              <span className="eyebrow-label">{philosophy.eyebrow}</span>
+              <span className="font-serif text-4xl text-[#A7E6DD] leading-none">03</span>
+              <span className="eyebrow-label text-[#C5ECE6]">{philosophy.eyebrow}</span>
             </div>
             <SplitTextReveal
               id="philosophy-heading"
               text={philosophy.visionStatement}
-              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-serif font-normal leading-[1.1] text-ink"
+              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-serif font-normal leading-[1.1] text-white"
             />
           </div>
-          <p className="text-sm text-ink-muted max-w-sm leading-relaxed">
+          <p className="text-sm text-[#E6F2F0] max-w-sm leading-relaxed">
             {philosophy.missionStatement}
           </p>
         </div>
@@ -93,7 +93,7 @@ export function PhilosophySection({ philosophy }) {
               key={pillar.code}
               className={`triptych-col group ${idx === 1 ? 'mt-8' : ''}`}
             >
-              <div className="triptych-img-wrap relative overflow-hidden aspect-[4/3] bg-surface-sky">
+              <div className="triptych-img-wrap relative overflow-hidden aspect-[4/3] bg-[#0A524C]">
                 <img
                   src={pillar.image.src}
                   alt={pillar.image.alt}
@@ -107,14 +107,14 @@ export function PhilosophySection({ philosophy }) {
                 </div>
               </div>
 
-              <div className="pt-4 space-y-2 border-b border-azure-border/60 pb-4 group-hover:border-azure transition-colors duration-300">
+              <div className="pt-4 space-y-2 border-b border-white/20 pb-4 group-hover:border-white/55 transition-colors duration-300">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-3xl font-serif font-normal text-ink group-hover:text-azure transition-colors">
+                  <h3 className="text-3xl font-serif font-normal text-white group-hover:text-[#A7E6DD] transition-colors">
                     {pillar.title}
                   </h3>
-                  <span className="font-serif text-2xl text-azure">{pillar.code}</span>
+                  <span className="font-serif text-2xl text-[#A7E6DD]">{pillar.code}</span>
                 </div>
-                <p className="text-sm text-ink-muted leading-relaxed">
+                <p className="text-sm text-[#E6F2F0] leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
@@ -127,7 +127,7 @@ export function PhilosophySection({ philosophy }) {
           <div
             role="tablist"
             aria-label="Philosophy mandates"
-            className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-surface-sky border border-azure-border/60"
+            className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#0A524C] border border-white/20"
           >
             {philosophy.pillars.map((pillar, idx) => (
               <button
@@ -138,8 +138,8 @@ export function PhilosophySection({ philosophy }) {
                 onClick={() => setActiveTab(idx)}
                 className={`py-2 px-2 rounded-full text-[11px] font-medium uppercase tracking-[0.06em] transition-colors ${
                   activeTab === idx
-                    ? 'btn-glacier-dark shadow-sm'
-                    : 'text-ink-muted hover:text-azure'
+                    ? 'bg-white text-[#0E1615] shadow-sm'
+                    : 'text-[#E6F2F0] hover:text-white'
                 }`}
               >
                 {pillar.code} · {pillar.shortTitle}

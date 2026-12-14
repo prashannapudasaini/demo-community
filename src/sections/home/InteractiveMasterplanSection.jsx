@@ -128,22 +128,22 @@ export function InteractiveMasterplanSection() {
       id="systems-matrix"
       ref={sectionRef}
       aria-labelledby="systems-matrix-heading"
-      className="py-section bg-[#E6F2F0] border-b border-[#E2E5E3]"
+      className="py-section bg-[#0F6E66] text-white border-b border-white/15"
     >
       <div className="editorial-container">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#E2E5E3]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-8 border-b border-white/20">
           <div className="space-y-2 max-w-2xl">
             <div className="matrix-reveal flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#0F6E66]" strokeWidth={1.5} aria-hidden="true" />
-              <span className="eyebrow-label">Integrated urban engineering</span>
+              <Compass className="w-4 h-4 text-[#C5ECE6]" strokeWidth={1.5} aria-hidden="true" />
+              <span className="eyebrow-label text-[#C5ECE6]">Integrated urban engineering</span>
             </div>
             <SplitTextReveal
               id="systems-matrix-heading"
               text="District systems and material matrix"
-              className="text-3xl sm:text-5xl font-serif font-normal text-[#111817] leading-[1.06]"
+              className="text-3xl sm:text-5xl font-serif font-normal text-white leading-[1.06]"
             />
           </div>
-          <p className="matrix-reveal text-sm text-[#3F4A48] max-w-md leading-relaxed">
+          <p className="matrix-reveal text-sm text-[#E6F2F0] max-w-md leading-relaxed">
             Select any stratum in the architectural cross-section to inspect how stone envelopes, water retention, solar grids, and civic institutions lock together.
           </p>
         </div>
@@ -152,7 +152,7 @@ export function InteractiveMasterplanSection() {
           {/* Left 5 Cols: Interactive Architectural Strata Schematic + Layer Selectors */}
           <div className="lg:col-span-5 space-y-4">
             {/* Interactive Isometric Strata Diagram */}
-            <div className="bg-[#0E1615] border border-[#E2E5E3] rounded-xl p-5 text-white">
+            <div className="bg-[#0E1615] border border-white/20 rounded-xl p-5 text-white">
               <div className="flex items-center justify-between mb-3">
                 <span className="mono-index text-[11px] text-[#7DD3C8]">
                   Architectural section diagram
@@ -201,7 +201,7 @@ export function InteractiveMasterplanSection() {
             <div
               role="tablist"
               aria-label="Select district engineering layer"
-              className="border-t border-[#E2E5E3]"
+              className="border border-white/20 rounded-xl overflow-hidden"
             >
               {SYSTEM_LAYERS.map((layer, idx) => {
                 const isSel = idx === activeIdx;
@@ -245,7 +245,7 @@ export function InteractiveMasterplanSection() {
 
           {/* Right 7 Cols: Framed Visual Plate + 3-Column Technical Specs */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative overflow-hidden rounded-xl border border-[#E2E5E3] bg-[#0E1615] aspect-[16/10]">
+            <div className="relative overflow-hidden rounded-xl border border-white/20 bg-[#0E1615] aspect-[16/10]">
               <img
                 ref={plateRef}
                 key={active.image.src}
@@ -272,7 +272,7 @@ export function InteractiveMasterplanSection() {
 
             <div
               ref={specRef}
-              className="bg-[#F4F5F3] border border-[#E2E5E3] rounded-xl p-6 space-y-5"
+              className="bg-[#F4F5F3] border border-white/20 rounded-xl p-6 space-y-5"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#111817]">
