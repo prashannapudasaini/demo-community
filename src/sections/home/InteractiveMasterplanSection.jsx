@@ -128,7 +128,7 @@ export function InteractiveMasterplanSection() {
       id="systems-matrix"
       ref={sectionRef}
       aria-labelledby="systems-matrix-heading"
-      className="py-section bg-white border-b border-[#E2E5E3]"
+      className="py-section bg-[#E6F2F0] border-b border-[#E2E5E3]"
     >
       <div className="editorial-container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#E2E5E3]">

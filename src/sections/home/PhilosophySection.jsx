@@ -66,7 +66,7 @@ export function PhilosophySection({ philosophy }) {
     <section
       ref={sectionRef}
       aria-labelledby="philosophy-heading"
-      className="py-section bg-surface-white border-t border-azure-border"
+      className="py-section bg-[#E6F2F0] border-t border-azure-border"
     >
       <div className="editorial-container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b editorial-hairline">
